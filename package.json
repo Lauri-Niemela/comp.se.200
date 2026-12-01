@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "coverage": "c8 npm test"
+    "coverage": "npx c8 npm test"
   },
   "repository": {
     "type": "git",
