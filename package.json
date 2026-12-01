@@ -7,6 +7,13 @@
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "coverage": "node node_modules/c8/bin/c8.js npm test"
   },
+  "c8": {
+    "exclude": [
+      "src/.internal/**",
+      "tests/**",
+      "coverage/**"
+    ]
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Lauri-Niemela/comp.se.200.git"
