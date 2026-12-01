@@ -1,4 +1,5 @@
 export default {
     testEnvironment: 'node',
-    testMatch: ['**/*.test.js']
+    testMatch: ['**/*.test.js'],
+    collectCoverage: true
 };
