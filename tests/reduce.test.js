@@ -1,36 +1,59 @@
 import reduce from '../src/reduce.js';
 
-describe('reduce - Manual Tests', () => {
+describe('reduce()', () => {
 
-    test('sums array values with initial accumulator', () => {
-        const result = reduce([1, 2, 3], (sum, n) => sum + n, 0);
-        expect(result).toBe(6);
+    test('sums array values with accumulator', () => {
+        expect(
+            reduce([1, 2, 3], (sum, n) => sum + n, 0)
+        ).toBe(6);
     });
 
-    test('sums array values without initial accumulator', () => {
-        const result = reduce([1, 2, 3], (sum, n) => sum + n);
-        expect(result).toBe(6);
+    test('sums array values without accumulator', () => {
+        expect(
+            reduce([1, 2, 3], (sum, n) => sum + n)
+        ).toBe(6);
     });
 
     test('multiplies array values', () => {
-        const result = reduce([2, 3, 4], (product, n) => product * n, 1);
-        expect(result).toBe(24);
+        expect(
+            reduce([2, 3, 4], (product, n) => product * n, 1)
+        ).toBe(24);
     });
 
     test('works with object collections', () => {
-        const result = reduce(
-            { a: 1, b: 2, c: 3 },
-            (sum, value) => sum + value,
-            0
-        );
-
-        expect(result).toBe(6);
+        expect(
+            reduce(
+                { a: 1, b: 2, c: 3 },
+                (sum, value) => sum + value,
+                0
+            )
+        ).toBe(6);
     });
 
     test('returns accumulator for empty array', () => {
-        const result = reduce([], (sum, n) => sum + n, 10);
+        expect(
+            reduce([], (sum, n) => sum + n, 10)
+        ).toBe(10);
+    });
 
-        expect(result).toBe(10);
+    test('concatenates strings', () => {
+        expect(
+            reduce(
+                ['a', 'b', 'c'],
+                (acc, value) => acc + value,
+                ''
+            )
+        ).toBe('abc');
+    });
+
+    test('handles negative values', () => {
+        expect(
+            reduce(
+                [-1, -2, -3],
+                (acc, value) => acc + value,
+                0
+            )
+        ).toBe(-6);
     });
 
 });
