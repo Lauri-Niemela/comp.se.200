@@ -42,4 +42,8 @@ describe('toString tests', () => {
     expect(toString(Symbol('test'))).toBe('Symbol(test)')
   })
 
+  test('returns empty string for undefined', () => {
+  expect(toString(undefined)).toBe('')
+  })
+
 })
